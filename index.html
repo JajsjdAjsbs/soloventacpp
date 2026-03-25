@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>SoloVenta CPP</title>
+<style>
+body{background:#0d0d0d;color:#f0f0f0;font-family:sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;flex-direction:column;text-align:center;padding:20px}
+.logo{font-size:2rem;font-weight:800;margin-bottom:8px}
+.logo span{color:#ff3d3d}
+p{color:#666;font-size:.9rem;margin-bottom:24px}
+.btn{background:#ff3d3d;color:#fff;padding:14px 32px;border-radius:10px;text-decoration:none;font-weight:700;font-size:1rem;display:inline-block}
+</style>
+</head>
+<body>
+<div class="logo">Solo<span>Venta</span> CPP</div>
+<p id="msg">Cargando...</p>
+<a class="btn" id="btn" href="#">Entrar ahora</a>
+<script>
+fetch('https://raw.githubusercontent.com/JajsjdAjsbs/soloventacpp/main/url.txt')
+  .then(function(r){return r.text();})
+  .then(function(url){
+    url=url.trim();
+    if(url){
+      document.getElementById('btn').href=url;
+      document.getElementById('msg').textContent='Redirigiendo...';
+      setTimeout(function(){window.location.href=url;},1500);
+    }else{
+      document.getElementById('msg').textContent='Servidor no disponible. Intenta en unos minutos.';
+    }
+  })
+  .catch(function(){
+    document.getElementById('msg').textContent='Error de conexion. Intenta de nuevo.';
+  });
+</script>
+</body>
+</html>
